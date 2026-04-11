@@ -4,7 +4,6 @@ import json
 import os
 import sys
 
-# Ensure project root is importable
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 
 from config import Config
@@ -20,7 +19,7 @@ def test_config_defaults():
     assert cfg.GAMMA_URL == "https://gamma-api.polymarket.com"
     assert cfg.DATA_URL == "https://data-api.polymarket.com"
     assert cfg.MAX_BET_SIZE > 0
-    assert cfg.DRY_RUN is True  # safe default
+    assert cfg.DRY_RUN is True
 
 
 def test_config_dry_run_default_is_true():
