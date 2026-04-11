@@ -1,0 +1,75 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Betsy: Browse",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/betsy.py",
+      "args": ["browse", "10"],
+      "console": "integratedTerminal",
+      "envFile": "${workspaceFolder}/.env"
+    },
+    {
+      "name": "Betsy: Search",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/betsy.py",
+      "args": ["search", "${input:searchQuery}"],
+      "console": "integratedTerminal",
+      "envFile": "${workspaceFolder}/.env"
+    },
+    {
+      "name": "Betsy: Analyze",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/betsy.py",
+      "args": ["analyze", "${input:marketSlug}"],
+      "console": "integratedTerminal",
+      "envFile": "${workspaceFolder}/.env"
+    },
+    {
+      "name": "Betsy: Custom Command",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/betsy.py",
+      "args": "${input:customArgs}",
+      "console": "integratedTerminal",
+      "envFile": "${workspaceFolder}/.env"
+    },
+    {
+      "name": "Betsy: Current File",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${file}",
+      "console": "integratedTerminal",
+      "envFile": "${workspaceFolder}/.env"
+    },
+    {
+      "name": "Tests",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "pytest",
+      "args": ["tests/", "-v"],
+      "console": "integratedTerminal",
+      "envFile": "${workspaceFolder}/.env"
+    }
+  ],
+  "inputs": [
+    {
+      "id": "searchQuery",
+      "type": "promptString",
+      "description": "Search query (e.g. bitcoin, trump, sports)"
+    },
+    {
+      "id": "marketSlug",
+      "type": "promptString",
+      "description": "Market slug (e.g. will-bitcoin-reach-100k)"
+    },
+    {
+      "id": "customArgs",
+      "type": "promptString",
+      "description": "CLI args (e.g. browse 20, price <token_id>)"
+    }
+  ]
+}
