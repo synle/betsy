@@ -1,0 +1,35 @@
+name: PR Check
+
+on:
+  pull_request:
+    branches: [main, master]
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+          pip install pytest
+
+      - name: Run tests
+        run: pytest tests/ -v
+
+      - name: Validate imports
+        run: |
+          python -c "from config import Config; print('config ok')"
+          python -c "from polymarket_client import PolymarketClient; print('client ok')"
+          python -c "from ai_analyzer import AIAnalyzer; print('analyzer ok')"
+
+      - name: Check CLI loads
+        run: python betsy.py 2>&1 | head -5
