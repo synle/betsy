@@ -1,0 +1,53 @@
+name: Release
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Release tag (e.g. v0.1.0)'
+        required: true
+        default: 'v0.0.0'
+      notes:
+        description: 'Release notes (markdown)'
+        required: false
+        default: 'Manual release.'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+          pip install pytest
+
+      - name: Run tests
+        run: pytest tests/ -v
+
+      - name: Package source
+        run: |
+          mkdir -p release-artifacts
+          tar -czf release-artifacts/betsy-${{ github.event.inputs.tag }}-source.tar.gz \
+            --exclude='.git' --exclude='.venv' --exclude='__pycache__' --exclude='*.pyc' \
+            betsy.py polymarket_client.py ai_analyzer.py config.py requirements.txt tests README.md CLAUDE.md .env.example
+
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ github.event.inputs.tag }}
+          name: ${{ github.event.inputs.tag }}
+          body: ${{ github.event.inputs.notes }}
+          files: release-artifacts/*
+          draft: false
+          prerelease: false
